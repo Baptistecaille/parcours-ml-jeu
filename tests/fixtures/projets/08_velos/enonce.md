@@ -1,4 +1,4 @@
-# Projet 7 : prévoir l'affluence des vélos en libre-service
+# Projet 8 : prévoir l'affluence des vélos en libre-service
 
 **Durée :** environ 2 semaines. **Thème du duel :** valider une prévision *dans le temps*, sans regarder le futur.
 

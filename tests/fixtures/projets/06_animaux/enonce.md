@@ -1,4 +1,4 @@
-# Projet 5 : reconnaître la race de chats et de chiens
+# Projet 6 : reconnaître la race de chats et de chiens
 
 **Durée :** environ 2 semaines. **Thème du duel :** apprendre de zéro ou réutiliser un modèle déjà entraîné (transfert d'apprentissage), et ce que coûte chaque choix.
 

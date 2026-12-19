@@ -1,6 +1,6 @@
 # Parcours ML, le jeu
 
-Une carte de neuf niveaux pour suivre le parcours « Python, ML et deep learning par projets ». Chaque niveau est un projet : on y lit l'énoncé et on coche ses étapes (lire l'énoncé, explorer les données, faire passer les tests, gagner le duel, écrire le rapport). Chaque étape rapporte 100 XP, chaque niveau réussi 200 XP de plus et ouvre le suivant.
+Une carte de dix niveaux pour suivre le parcours « Python, ML et deep learning par projets ». Chaque niveau est un projet : on y lit l'énoncé et on coche ses étapes (lire l'énoncé, explorer les données, faire passer les tests, gagner le duel, écrire le rapport). Chaque étape rapporte 100 XP, chaque niveau réussi 200 XP de plus et ouvre le suivant.
 
 Adresse : https://baptistecaille.github.io/parcours-ml-jeu/
 

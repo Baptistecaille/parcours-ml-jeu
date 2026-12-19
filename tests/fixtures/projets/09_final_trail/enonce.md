@@ -1,4 +1,4 @@
-# Projet 8 : projet final dans le monde du trail
+# Projet 9 : projet final dans le monde du trail
 
 **Durée :** 3 à 4 semaines. **Il n'y a pas de corrigé : le sujet, c'est toi qui le choisis.** Tout ce que tu as appris sert ici, et le rapport de décision (`rapport_modele.md`) est le livrable.
 

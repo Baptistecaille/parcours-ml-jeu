@@ -20,8 +20,9 @@ try {
   page.on("pageerror", (e) => errors.push(String(e)));
 
   await page.goto(URL);
-  await page.waitForSelector("[data-level='8']");
+  await page.waitForSelector("[data-level='9']");
   assert.equal(await page.isDisabled("[data-level='1']"), true, "niveau 1 verrouillé au départ");
+  assert.match(await page.textContent("[data-level='9']"), /Sommet, niveau 9/);
   if (shots) await page.screenshot({ path: `${shots}/carte.png`, fullPage: true });
 
   // Un niveau verrouillé ne s'ouvre pas par l'adresse.
@@ -64,7 +65,7 @@ try {
   await page.waitForSelector("#carte:not([hidden])");
 
   await page.reload();
-  await page.waitForSelector("[data-level='8']");
+  await page.waitForSelector("[data-level='9']");
   assert.equal(await page.isDisabled("[data-level='1']"), false, "progression conservée");
 
   const width = await page.evaluate(() => document.documentElement.scrollWidth);
@@ -79,7 +80,7 @@ try {
   if (shots) {
     const desktop = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     await desktop.goto(URL);
-    await desktop.waitForSelector("[data-level='8']");
+    await desktop.waitForSelector("[data-level='9']");
     await desktop.screenshot({ path: `${shots}/carte-ordi.png` });
     await desktop.click("[data-level='0']");
     await desktop.waitForSelector("#niveau:not([hidden])");

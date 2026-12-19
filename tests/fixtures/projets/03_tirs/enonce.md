@@ -1,4 +1,4 @@
-# Projet 2 : ce tir sera-t-il un but ?
+# Projet 3 : ce tir sera-t-il un but ?
 
 **Durée :** environ 2 semaines. **Thème du duel :** les classes déséquilibrées et le choix d'un seuil.
 

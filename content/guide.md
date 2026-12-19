@@ -2,7 +2,7 @@
 
 ## Comment jouer {#jouer}
 
-Le parcours compte neuf niveaux. Chaque niveau est un projet de machine learning sur un sujet différent, du Pokédex jusqu'au trail. Un niveau se joue toujours de la même façon, en cinq étapes. Tu coches chaque étape quand tu l'as vraiment faite : personne ne vérifie à ta place. Quand toutes les étapes d'un niveau sont cochées, le niveau suivant s'ouvre.
+Le parcours compte dix niveaux. Chaque niveau est un projet de machine learning sur un sujet différent, du Pokédex jusqu'au trail. Un niveau se joue toujours de la même façon, en cinq étapes. Tu coches chaque étape quand tu l'as vraiment faite : personne ne vérifie à ta place. Quand toutes les étapes d'un niveau sont cochées, le niveau suivant s'ouvre.
 
 Tout le travail se fait dans le dépôt du parcours, sur ton ordinateur. Ce site ne sert qu'à lire les énoncés et à suivre où tu en es. Ta progression est enregistrée dans ce navigateur : si tu changes d'appareil, elle ne te suit pas.
 
@@ -71,7 +71,7 @@ Une page, en suivant le modèle `rapport_modele.md` à la racine du dépôt : la
 
 ## Rappels Python {#python}
 
-Tout le parcours est en Python. Trois notions reviennent partout, surtout dans scikit-learn : les fonctions, les classes et les classes abstraites.
+Tout le parcours est en Python. Trois notions reviennent partout, surtout dans scikit-learn : les fonctions, les classes et les classes abstraites. Le [niveau 1](#niveau-1) te les fait pratiquer en codant tes propres modèles.
 
 ### Les fonctions {#fonctions}
 

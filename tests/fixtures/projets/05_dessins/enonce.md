@@ -1,4 +1,4 @@
-# Projet 4 : reconnaître des dessins faits à la main
+# Projet 5 : reconnaître des dessins faits à la main
 
 **Durée :** environ 2 semaines. **Thème du duel :** un réseau de neurones contre des modèles classiques, et ce qu'on gagne à le coder soi-même.
 

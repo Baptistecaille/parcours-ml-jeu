@@ -45,7 +45,7 @@ function renderMap() {
     button.innerHTML = `
       <span class="borne-marque" aria-hidden="true">${s === "reussi" ? "✓" : s === "verrouille" ? "🔒" : level.id}</span>
       <span class="borne-texte">
-        <span class="borne-numero">${level.id === levels.length - 1 ? "Sommet, niveau 8" : `Niveau ${level.id}`}</span>
+        <span class="borne-numero">${level.id === levels.length - 1 ? `Sommet, niveau ${level.id}` : `Niveau ${level.id}`}</span>
         <span class="borne-titre"></span>
       </span>`;
     button.querySelector(".borne-titre").textContent = level.title;
@@ -83,7 +83,7 @@ function drawTrail() {
 }
 
 function renderLevel(level) {
-  $("niveau-numero").textContent = level.id === levels.length - 1 ? "Niveau 8, le sommet" : `Niveau ${level.id}`;
+  $("niveau-numero").textContent = level.id === levels.length - 1 ? `Niveau ${level.id}, le sommet` : `Niveau ${level.id}`;
   $("titre-niveau").textContent = level.title;
   $("niveau-enonce").innerHTML = level.html;
   const list = $("etapes");

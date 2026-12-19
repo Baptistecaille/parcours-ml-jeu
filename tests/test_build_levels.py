@@ -17,18 +17,19 @@ def levels():
     return build_levels(FIXTURES)
 
 
-def test_builds_nine_levels_in_order(levels):
-    assert [l["id"] for l in levels] == list(range(9))
+def test_builds_ten_levels_in_order(levels):
+    assert [l["id"] for l in levels] == list(range(10))
+    assert levels[1]["title"] == "coder ses propres modèles"
 
 
 def test_title_drops_project_prefix(levels):
-    assert levels[2]["title"] == "ce tir sera-t-il un but ?"
+    assert levels[3]["title"] == "ce tir sera-t-il un but ?"
     assert levels[0]["slug"] == "pokedex"
 
 
 def test_subtitle_is_first_paragraph_plain_text(levels):
-    assert levels[1]["subtitle"].startswith("Durée : environ 2 semaines.")
-    assert "**" not in levels[1]["subtitle"]
+    assert levels[2]["subtitle"].startswith("Durée : environ 2 semaines.")
+    assert "**" not in levels[2]["subtitle"]
 
 
 def test_level_zero_has_no_duel(levels):
@@ -44,15 +45,15 @@ def test_html_has_no_h1(levels):
 
 def test_never_reads_corriges(tmp_path):
     shutil.copytree(FIXTURES, tmp_path / "projets")
-    (tmp_path / "projets" / "01_joueurs" / "corrige.py").write_text("SECRET = 1")
-    (tmp_path / "projets" / "01_joueurs" / "notes.md").write_text("SECRET")
+    (tmp_path / "projets" / "02_joueurs" / "corrige.py").write_text("SECRET = 1")
+    (tmp_path / "projets" / "02_joueurs" / "notes.md").write_text("SECRET")
     levels = build_levels(tmp_path / "projets")
     assert "SECRET" not in json.dumps(levels)
 
 
 def test_build_fails_if_level_count_changes(tmp_path):
     shutil.copytree(FIXTURES, tmp_path / "projets")
-    shutil.rmtree(tmp_path / "projets" / "08_final_trail")
+    shutil.rmtree(tmp_path / "projets" / "09_final_trail")
     with pytest.raises(ValueError):
         build_levels(tmp_path / "projets")
 

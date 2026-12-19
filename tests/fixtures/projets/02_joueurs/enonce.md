@@ -1,4 +1,4 @@
-# Projet 1 : prédire la valeur d'un joueur de foot
+# Projet 2 : prédire la valeur d'un joueur de foot
 
 **Durée :** environ 2 semaines. **Premier duel** de modèles.
 

@@ -1,4 +1,4 @@
-# Projet 3 : trouver les familles de morceaux de musique
+# Projet 4 : trouver les familles de morceaux de musique
 
 **Durée :** environ 1 à 2 semaines. **Thème du duel :** juger un modèle quand il n'y a pas de bonne réponse à vérifier.
 

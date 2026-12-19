@@ -16,7 +16,7 @@ from pathlib import Path
 import markdown
 
 ALL_STEPS = ["enonce", "explorer", "tests", "duel", "rapport"]
-EXPECTED_LEVELS = 9
+EXPECTED_LEVELS = 10
 _DIR = re.compile(r"^(\d{2})_(.+)$")
 _TITLE_PREFIX = re.compile(r"^Projet\s+\d+\s*:\s*")
 
@@ -56,7 +56,7 @@ def build_levels(projets_dir: Path) -> list[dict]:
             found.append((int(match.group(1)), match.group(2).split("_")[-1], directory))
     ids = [level_id for level_id, _, _ in found]
     if ids != list(range(EXPECTED_LEVELS)):
-        raise ValueError(f"{EXPECTED_LEVELS} projets attendus (00 à 08), trouvé : {ids}")
+        raise ValueError(f"{EXPECTED_LEVELS} projets attendus (00 à {EXPECTED_LEVELS - 1:02d}), trouvé : {ids}")
     return [_level(directory, level_id, slug) for level_id, slug, directory in found]
 
 

@@ -1,4 +1,4 @@
-# Projet 6 : deviner le type d'un Pokémon d'après sa description
+# Projet 7 : deviner le type d'un Pokémon d'après sa description
 
 **Durée :** environ 2 semaines. **Thème du duel :** représenter du texte, et savoir quand un modèle simple gagne.
 
