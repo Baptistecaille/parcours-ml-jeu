@@ -43,6 +43,7 @@ try {
   await page.waitForSelector("#carte:not([hidden])");
   await page.waitForSelector("#bravo", { state: "hidden" });
   assert.equal(await page.isDisabled("[data-level='1']"), false, "niveau 1 débloqué");
+  assert.equal(await page.evaluate(() => document.activeElement?.dataset.level), "0", "le focus revient sur la borne quittée");
   assert.match(await page.textContent("#xp"), /600/);
 
   await page.reload();
@@ -52,6 +53,11 @@ try {
   const width = await page.evaluate(() => document.documentElement.scrollWidth);
   assert.ok(width <= 360, `pas de défilement horizontal (${width}px)`);
   assert.deepEqual(errors, [], "aucune erreur console");
+
+  const broken = await browser.newPage();
+  await broken.route("**/levels.json", (r) => r.fulfill({ status: 404, body: "" }));
+  await broken.goto(URL);
+  await broken.waitForSelector("text=Impossible de charger les niveaux");
 
   if (shots) {
     const desktop = await browser.newPage({ viewport: { width: 1280, height: 900 } });

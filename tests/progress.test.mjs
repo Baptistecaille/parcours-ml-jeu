@@ -99,3 +99,13 @@ test("load/save round-trip", () => {
   assert.equal(STORAGE_KEY, "parcours-ml-jeu/v1");
   assert.deepEqual(load(s), p);
 });
+
+test("trail is red only through the unbroken run of completed levels", async () => {
+  const { trailEnd } = await import("../site/progress.js");
+  assert.equal(trailEnd(emptyProgress(), levels), 0);
+  let p = levels.slice(0, 4).reduce(completeLevel, emptyProgress());
+  assert.equal(trailEnd(p, levels), 4);
+  p = toggleStep(p, 0, "rapport");
+  assert.equal(trailEnd(p, levels), 0);
+  assert.equal(trailEnd(levels.reduce(completeLevel, emptyProgress()), levels), 8);
+});

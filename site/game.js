@@ -1,6 +1,6 @@
 import {
   STEP_LABELS, XP_PER_LEVEL, toggleStep, isComplete, isUnlocked,
-  currentLevel, xp, load, save, STORAGE_KEY,
+  currentLevel, xp, load, save, STORAGE_KEY, emptyProgress, trailEnd,
 } from "./progress.js";
 
 const $ = (id) => document.getElementById(id);
@@ -65,7 +65,7 @@ function drawTrail() {
     const r = m.getBoundingClientRect();
     return [r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top];
   });
-  const lastDone = levels.reduce((acc, l) => (isComplete(progress, l) ? l.id : acc), -1);
+  const end = trailEnd(progress, levels);
   const segment = (from, to) => {
     let d = `M${pts[from][0]},${pts[from][1]}`;
     for (let i = from + 1; i <= to; i++) {
@@ -78,7 +78,7 @@ function drawTrail() {
   };
   svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
   svg.innerHTML = `<path class="sentier-trace" d="${segment(0, pts.length - 1)}"/>`
-    + (lastDone >= 0 ? `<path class="sentier-fait" d="${segment(0, Math.min(lastDone + 1, pts.length - 1))}"/>` : "");
+    + (end > 0 ? `<path class="sentier-fait" d="${segment(0, end)}"/>` : "");
 }
 
 function renderLevel(level) {
@@ -112,11 +112,11 @@ let bravoTimer;
 function celebrate(level) {
   const bravo = $("bravo");
   const next = levels[level.id + 1];
+  bravo.hidden = false;
   bravo.innerHTML = `<strong>Niveau réussi ! +${XP_PER_LEVEL} XP</strong><span></span>`;
   bravo.querySelector("span").textContent = next
     ? `Le niveau ${next.id} est ouvert : ${next.title}.`
     : "Tu as atteint le sommet du parcours.";
-  bravo.hidden = false;
   bravo.classList.remove("bravo--anime");
   void bravo.offsetWidth;
   bravo.classList.add("bravo--anime");
@@ -124,11 +124,14 @@ function celebrate(level) {
   bravoTimer = setTimeout(() => { bravo.hidden = true; }, 2600);
 }
 
+let lastOpened = null;
+
 function route() {
   const match = location.hash.match(/^#niveau-(\d+)$/);
   const level = match && levels.find((l) => l.id === Number(match[1]));
   if (level && isUnlocked(progress, levels, level.id)) {
     renderLevel(level);
+    lastOpened = level.id;
     $("carte").hidden = true;
     $("niveau").hidden = false;
     window.scrollTo(0, 0);
@@ -139,18 +142,32 @@ function route() {
   $("niveau").hidden = true;
   $("carte").hidden = false;
   renderMap();
-  const actuelle = document.querySelector(".borne--actuelle");
-  if (actuelle) actuelle.scrollIntoView({ block: "center" });
+  const quittee = lastOpened !== null && document.querySelector(`[data-level='${lastOpened}']`);
+  if (quittee) {
+    quittee.focus({ preventScroll: true });
+    quittee.scrollIntoView({ block: "center" });
+  } else {
+    document.querySelector(".borne--actuelle")?.scrollIntoView({ block: "center" });
+  }
+  lastOpened = null;
 }
 
 async function start() {
-  levels = await (await fetch("levels.json")).json();
+  try {
+    const response = await fetch("levels.json");
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    levels = await response.json();
+  } catch {
+    $("bornes").innerHTML = '<li class="intro">Impossible de charger les niveaux. Recharge la page ; si ça continue, préviens Baptiste.</li>';
+    return;
+  }
   $("titre-niveau").tabIndex = -1;
   $("retour").addEventListener("click", () => { location.hash = ""; });
   $("recommencer").addEventListener("click", () => {
     if (!confirm("Effacer toute ta progression et repartir du niveau 0 ?")) return;
     try { storage.removeItem(STORAGE_KEY); } catch { /* rien à effacer */ }
-    progress = load(storage);
+    progress = emptyProgress();
+    save(storage, progress);
     renderHeader();
     renderMap();
   });

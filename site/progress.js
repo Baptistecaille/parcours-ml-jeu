@@ -83,3 +83,13 @@ export function save(storage, progress) {
     // Stockage indisponible (navigation privée) : la partie continue sans sauvegarde.
   }
 }
+
+// Jusqu'où le sentier est fait : la suite ininterrompue de niveaux réussis depuis le départ.
+export function trailEnd(progress, levels) {
+  let end = 0;
+  for (const level of levels) {
+    if (!isComplete(progress, level)) break;
+    end = Math.min(level.id + 1, levels[levels.length - 1].id);
+  }
+  return end;
+}
