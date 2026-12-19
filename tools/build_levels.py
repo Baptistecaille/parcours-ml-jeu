@@ -1,0 +1,71 @@
+"""Construit site/levels.json à partir des énoncés du dépôt privé.
+
+Seul le fichier enonce.md de chaque projet est lu : les corrigés ne doivent
+jamais arriver dans ce dépôt public.
+
+Usage : python tools/build_levels.py <dossier projets> site/levels.json
+"""
+
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+import markdown
+
+ALL_STEPS = ["enonce", "explorer", "tests", "duel", "rapport"]
+EXPECTED_LEVELS = 9
+_DIR = re.compile(r"^(\d{2})_(.+)$")
+_TITLE_PREFIX = re.compile(r"^Projet\s+\d+\s*:\s*")
+
+
+def _plain(md_text: str) -> str:
+    rendered = markdown.markdown(md_text)
+    return html.unescape(re.sub(r"<[^>]+>", "", rendered)).strip()
+
+
+def _level(directory: Path, level_id: int, slug: str) -> dict:
+    text = (directory / "enonce.md").read_text(encoding="utf-8")
+    lines = text.splitlines()
+    if not lines or not lines[0].startswith("# "):
+        raise ValueError(f"{directory.name}/enonce.md doit commencer par un titre '# '")
+    title = _TITLE_PREFIX.sub("", lines[0][2:].strip())
+    body = "\n".join(lines[1:]).strip()
+    first_paragraph = body.split("\n\n", 1)[0]
+    steps = list(ALL_STEPS)
+    if level_id == 0:
+        steps.remove("duel")
+    return {
+        "id": level_id,
+        "slug": slug,
+        "title": title,
+        "subtitle": _plain(first_paragraph),
+        "steps": steps,
+        "html": markdown.markdown(body, extensions=["tables", "fenced_code"]),
+    }
+
+
+def build_levels(projets_dir: Path) -> list[dict]:
+    projets_dir = Path(projets_dir)
+    found = []
+    for directory in sorted(p for p in projets_dir.iterdir() if p.is_dir()):
+        match = _DIR.match(directory.name)
+        if match and (directory / "enonce.md").exists():
+            found.append((int(match.group(1)), match.group(2).split("_")[-1], directory))
+    ids = [level_id for level_id, _, _ in found]
+    if ids != list(range(EXPECTED_LEVELS)):
+        raise ValueError(f"{EXPECTED_LEVELS} projets attendus (00 à 08), trouvé : {ids}")
+    return [_level(directory, level_id, slug) for level_id, slug, directory in found]
+
+
+def main(argv: list[str]) -> None:
+    if len(argv) != 3:
+        sys.exit(__doc__)
+    levels = build_levels(Path(argv[1]))
+    Path(argv[2]).write_text(json.dumps(levels, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"{len(levels)} niveaux écrits dans {argv[2]}")
+
+
+if __name__ == "__main__":
+    main(sys.argv)

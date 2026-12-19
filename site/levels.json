@@ -1,0 +1,127 @@
+[
+ {
+  "id": 0,
+  "slug": "pokedex",
+  "title": "explorer le Pokédex",
+  "subtitle": "Durée : environ 1 semaine. Pas de duel ici : c'est l'échauffement pour pandas, matplotlib, les notebooks et git.",
+  "steps": [
+   "enonce",
+   "explorer",
+   "tests",
+   "rapport"
+  ],
+  "html": "<p><strong>Durée :</strong> environ 1 semaine. <strong>Pas de duel ici</strong> : c'est l'échauffement pour pandas, matplotlib, les notebooks et git.</p>\n<h2>Contexte</h2>\n<p>Tu as les statistiques de base de plus de 900 Pokémon. Avant de faire un modèle, on apprend à regarder des données.</p>\n<h2>À faire</h2>\n<ol>\n<li>Crée un dépôt git pour tes projets et fais ton premier commit.</li>\n<li>Charge les données avec <code>from parcours.datasets.pokedex import load_pokedex</code>. Combien de lignes, de colonnes ? Quels types de colonnes ?</li>\n<li>Repère les valeurs manquantes. La colonne <code>type2</code> en a beaucoup : pourquoi, et est-ce un problème ?</li>\n<li>Réponds avec pandas (<code>groupby</code>, <code>sort_values</code>, <code>value_counts</code>) :</li>\n<li>Quel type a la meilleure attaque moyenne ? Et la pire vitesse moyenne ?</li>\n<li>Quels sont les 5 Pokémon les plus rapides ? Les 5 plus résistants (<code>hp</code> + <code>defense</code>) ?</li>\n<li>Les stats augmentent-elles d'une génération à l'autre ?</li>\n<li>Fais <strong>4 graphiques</strong> lisibles (titres, axes, unités) : un histogramme, un diagramme en barres par type, un nuage de points (par exemple attaque contre défense), une boîte à moustaches par génération.</li>\n<li>Écris 5 lignes de conclusion : qu'est-ce qui te surprend ? Quelle stat te semble la plus utile pour prévoir le type d'un Pokémon ?</li>\n</ol>\n<h2>Ce que tu dois savoir faire à la fin</h2>\n<p>Lire un tableau avec pandas, filtrer, regrouper, trier, tracer des graphiques propres, et enregistrer ton travail avec git.</p>\n<h2>Pièges</h2>\n<p>Une moyenne peut cacher de grandes différences : regarde aussi l'écart-type et la distribution. Ne conclus rien d'un type qui a 3 Pokémon seulement.</p>"
+ },
+ {
+  "id": 1,
+  "slug": "joueurs",
+  "title": "prédire la valeur d'un joueur de foot",
+  "subtitle": "Durée : environ 2 semaines. Premier duel de modèles.",
+  "steps": [
+   "enonce",
+   "explorer",
+   "tests",
+   "duel",
+   "rapport"
+  ],
+  "html": "<p><strong>Durée :</strong> environ 2 semaines. <strong>Premier duel</strong> de modèles.</p>\n<h2>Contexte</h2>\n<p>Les données FIFA 23 donnent, pour environ 19 000 joueurs, leurs caractéristiques (âge, taille, note globale, vitesse, tir…) et leur valeur marchande en euros. Tu vas construire un modèle qui estime cette valeur, puis décider lequel est le meilleur.</p>\n<p>Premier téléchargement : environ 720 Mo (une seule fois, ensuite mis en cache). Charge les données avec <code>from parcours.datasets.joueurs import load_players</code>.</p>\n<h2>À faire</h2>\n<ol>\n<li><strong>Regarde la cible.</strong> La valeur va de quelques milliers d'euros à plus de 100 millions. Trace sa distribution, puis celle de son logarithme. Quelle version vas-tu prédire, et pourquoi ?</li>\n<li><strong>Choisis une métrique</strong> (par exemple l'erreur quadratique moyenne sur le log de la valeur) et explique ton choix en deux phrases.</li>\n<li><strong>Mets de côté 20 % de joueurs pour le test, et ne les regarde plus</strong> avant la toute fin.</li>\n<li><strong>Modèle de base :</strong> prédire toujours la moyenne. Quel score ? Tout le reste doit le battre.</li>\n<li><strong>Candidats :</strong> régression linéaire, Ridge ou Lasso (règle le paramètre sans toucher au test), forêt aléatoire, gradient boosting. Compare-les avec <code>parcours.duel.duel</code> (validation croisée, écart-type).</li>\n<li><strong>Fuite de données :</strong> la colonne <code>wage_eur</code> (salaire) est-elle une information qu'on aurait <em>avant</em> de connaître la valeur ? Compare les scores avec et sans. La différence te surprend-elle ? Qu'est-ce que cela dit de la façon dont la valeur est fabriquée dans le jeu ? Fais la même comparaison sans <code>overall</code> ni <code>potential</code>.</li>\n<li><strong>Surapprentissage :</strong> compare le score d'apprentissage et le score de validation de la forêt aléatoire. Que se passe-t-il quand tu augmentes la profondeur ?</li>\n<li><strong>Verdict :</strong> évalue <em>uniquement</em> le modèle choisi sur le test. Remplis <code>rapport_modele.md</code> (une page).</li>\n</ol>\n<h2>Ce que tu dois savoir faire à la fin</h2>\n<p>Séparer apprentissage et test sans fuite, faire une validation croisée, lire un écart-type, repérer une variable trop proche de la cible, et justifier un choix de modèle par plus qu'un chiffre.</p>\n<h2>Pièges</h2>\n<ul>\n<li>Le test ne sert qu'une fois. Si tu changes de modèle après l'avoir regardé, il n'est plus un test.</li>\n<li>Un écart de 0,01 entre deux modèles est-il plus grand que l'écart-type ? Sinon, ils sont à égalité.</li>\n</ul>"
+ },
+ {
+  "id": 2,
+  "slug": "tirs",
+  "title": "ce tir sera-t-il un but ?",
+  "subtitle": "Durée : environ 2 semaines. Thème du duel : les classes déséquilibrées et le choix d'un seuil.",
+  "steps": [
+   "enonce",
+   "explorer",
+   "tests",
+   "duel",
+   "rapport"
+  ],
+  "html": "<p><strong>Durée :</strong> environ 2 semaines. <strong>Thème du duel :</strong> les classes déséquilibrées et le choix d'un seuil.</p>\n<h2>Contexte</h2>\n<p>Les données ouvertes de StatsBomb décrivent chaque tir de trois grands tournois (Coupes du monde 2018 et 2022, Euro 2020) : où il a été tiré, avec quoi, sous quelle pression. Environ 10 % des tirs finissent au fond. Tu vas construire un modèle de « buts attendus » (xG) et décider ce qu'il vaut.</p>\n<p>Charge les données avec <code>from parcours.datasets.tirs import load_shots, NON_FEATURES</code>. Les colonnes de <code>NON_FEATURES</code> ne servent pas à l'apprentissage : <code>match_id</code> sert à découper, <code>xg_statsbomb</code> est le propre modèle de StatsBomb.</p>\n<p><strong>Si tu publies tes résultats</strong>, cite StatsBomb comme source et utilise leur logo (condition de leur licence).</p>\n<h2>À faire</h2>\n<ol>\n<li><strong>Un modèle qui répond toujours « pas but »</strong> a quelle précision ? Que pense-tu de cette métrique pour ce problème ?</li>\n<li><strong>Choisis une métrique</strong> adaptée (l'aire sous la courbe précision-rappel, ou la perte logarithmique) et explique ton choix.</li>\n<li><strong>Découpe par matchs</strong>, pas par tirs : pourquoi ? Utilise <code>GroupShuffleSplit</code> pour le test, <code>GroupKFold</code> pour la validation croisée.</li>\n<li><strong>Penaltys :</strong> ils sont marqués dans environ 70 % des cas et faussent tout. Décide de ce que tu en fais (les garder, les retirer, les traiter à part) et justifie.</li>\n<li><strong>Candidats :</strong> régression logistique (sur distance et angle seulement, puis sur tout), arbre de décision, gradient boosting. Compare-les avec <code>parcours.duel.duel</code> (avec <code>groups=</code>).</li>\n<li><strong>Calibration :</strong> quand ton modèle dit « 30 % », y a-t-il environ 30 % de buts ? Trace la courbe de calibration.</li>\n<li><strong>Compare à StatsBomb :</strong> ton meilleur modèle fait-il aussi bien que leur xG ? (Compare sur le même test.)</li>\n<li><strong>Seuil :</strong> pour décider d'afficher « grosse occasion » à l'écran, il faut un seuil. Rater une vraie occasion coûte 5, signaler une fausse coûte 1. Quel seuil minimise le coût, trouvé sur la validation et appliqué au test ?</li>\n<li>Remplis <code>rapport_modele.md</code>.</li>\n</ol>\n<h2>Ce que tu dois savoir faire à la fin</h2>\n<p>Voir pourquoi la précision ne dit rien quand les classes sont déséquilibrées, utiliser une métrique de probabilité, découper en groupes, calibrer un modèle et choisir un seuil à partir d'un coût.</p>\n<h2>Pièges</h2>\n<ul>\n<li>Découper par tir fait fuiter l'information d'un match vers l'autre (même équipe, même gardien).</li>\n<li>Choisir le seuil sur le test, c'est tricher.</li>\n</ul>"
+ },
+ {
+  "id": 3,
+  "slug": "musique",
+  "title": "trouver les familles de morceaux de musique",
+  "subtitle": "Durée : environ 1 à 2 semaines. Thème du duel : juger un modèle quand il n'y a pas de bonne réponse à vérifier.",
+  "steps": [
+   "enonce",
+   "explorer",
+   "tests",
+   "duel",
+   "rapport"
+  ],
+  "html": "<p><strong>Durée :</strong> environ 1 à 2 semaines. <strong>Thème du duel :</strong> juger un modèle quand il n'y a pas de bonne réponse à vérifier.</p>\n<h2>Contexte</h2>\n<p>Spotify décrit chaque morceau par des mesures audio (danse, énergie, tempo, ambiance, acoustique…). Aucun morceau n'est étiqueté « famille » : c'est à toi de les regrouper. Charge-les avec <code>from parcours.datasets.musique import load_tracks, FEATURES</code>. La colonne <code>track_genre</code> ne sert <strong>pas</strong> à apprendre : tu t'en serviras à la fin pour savoir si tes familles ont un sens.</p>\n<h2>À faire</h2>\n<ol>\n<li>Regarde les variables : échelles, distributions, corrélations. Pourquoi faut-il les standardiser avant de regrouper ?</li>\n<li><strong>PCA :</strong> combien de composantes pour garder 80 % de l'information ? Que représentent les deux premières (regarde leurs coefficients) ? Trace les morceaux dans ce plan.</li>\n<li><strong>Duel entre deux méthodes :</strong> k-means et clustering hiérarchique (sur un échantillon, la méthode est lente). Fais varier le nombre de familles k de 2 à 12.</li>\n<li><strong>Évalue sans étiquettes :</strong> score de silhouette, et stabilité (si tu relances avec une autre graine ou un autre échantillon, retrouves-tu les mêmes familles ? Utilise l'indice de Rand ajusté).</li>\n<li><strong>Interprète :</strong> pour le k choisi, décris chaque famille avec ses valeurs moyennes. Donne-lui un nom.</li>\n<li><strong>Vérification externe :</strong> croise tes familles avec <code>track_genre</code>. Quels genres se retrouvent ensemble ? Est-ce cohérent avec ton interprétation ?</li>\n<li>Remplis <code>rapport_modele.md</code>. Dans « Choix », explique comment tu as choisi k alors qu'aucune métrique ne le dit.</li>\n</ol>\n<h2>Ce que tu dois savoir faire à la fin</h2>\n<p>Standardiser, réduire la dimension, regrouper, juger des groupes par plusieurs critères (compacité, stabilité, sens), et avouer qu'il n'y a pas de « bonne » réponse unique.</p>\n<h2>Pièges</h2>\n<p>Un score de silhouette élevé avec k = 2 ne veut pas dire que deux familles sont utiles. Sans standardisation, la durée (en millisecondes) écrase tout le reste.</p>"
+ },
+ {
+  "id": 4,
+  "slug": "dessins",
+  "title": "reconnaître des dessins faits à la main",
+  "subtitle": "Durée : environ 2 semaines. Thème du duel : un réseau de neurones contre des modèles classiques, et ce qu'on gagne à le coder soi-même.",
+  "steps": [
+   "enonce",
+   "explorer",
+   "tests",
+   "duel",
+   "rapport"
+  ],
+  "html": "<p><strong>Durée :</strong> environ 2 semaines. <strong>Thème du duel :</strong> un réseau de neurones contre des modèles classiques, et ce qu'on gagne à le coder soi-même.</p>\n<h2>Contexte</h2>\n<p>Quick, Draw ! est un jeu de Google où des millions de personnes dessinent un objet en 20 secondes. Tu travailles sur 10 catégories (chat, chien, maison, arbre, voiture, vélo, soleil, poisson, pomme, avion), 5 000 dessins chacune, en images de 28 × 28 pixels. Charge-les avec <code>from parcours.datasets.dessins import load_drawings</code>. Source : Google, licence CC-BY-4.0.</p>\n<h2>À faire</h2>\n<ol>\n<li><strong>Regarde les données :</strong> affiche une grille de dessins. Lesquelles sont difficiles, même pour toi ?</li>\n<li><strong>Modèle de base :</strong> quelle est la précision d'un modèle qui devine au hasard ? Et d'une régression logistique sur les pixels, d'une forêt aléatoire ?</li>\n<li><strong>Code un réseau de neurones à la main, avec NumPy seulement</strong> (<code>forward</code>, <code>backward</code>, <code>step</code>), sur le modèle de <code>parcours/reseau_numpy.py</code> — mais sans le lire d'abord ! Vérifie ton gradient avec une dérivée numérique (différences finies).</li>\n<li><strong>Entraîne-le</strong> et trace la perte et la précision par époque, sur l'apprentissage et la validation. Quel pas d'apprentissage (learning rate) marche ? Que se passe-t-il s'il est 10 fois trop grand ? 10 fois trop petit ?</li>\n<li><strong>Refais-le avec PyTorch</strong> (<code>torch.nn</code>, <code>torch.optim</code>) : même architecture, mêmes données. Obtiens-tu les mêmes résultats ? Compte les lignes de code.</li>\n<li><strong>Duel :</strong> compare précision, nombre de paramètres et temps d'entraînement des quatre modèles (logistique, forêt, réseau NumPy, réseau PyTorch).</li>\n<li><strong>Où le réseau se trompe-t-il ?</strong> Calcule la matrice de confusion. Quelles paires de classes sont confondues ? Est-ce raisonnable ?</li>\n<li>Évalue le modèle choisi une seule fois sur le test. Remplis <code>rapport_modele.md</code>.</li>\n</ol>\n<h2>Ce que tu dois savoir faire à la fin</h2>\n<p>Expliquer la rétropropagation avec tes propres lignes de code, vérifier un gradient, choisir un pas d'apprentissage, lire des courbes d'apprentissage, et juger si un réseau vaut son coût face à un modèle plus simple.</p>\n<h2>Pièges</h2>\n<ul>\n<li>Un gradient faux ne donne pas d'erreur : le réseau apprend mal sans prévenir. D'où la vérification numérique.</li>\n<li>Une précision d'apprentissage qui monte pendant que celle de validation stagne est du surapprentissage.</li>\n</ul>"
+ },
+ {
+  "id": 5,
+  "slug": "animaux",
+  "title": "reconnaître la race de chats et de chiens",
+  "subtitle": "Durée : environ 2 semaines. Thème du duel : apprendre de zéro ou réutiliser un modèle déjà entraîné (transfert d'apprentissage), et ce que coûte chaque choix.",
+  "steps": [
+   "enonce",
+   "explorer",
+   "tests",
+   "duel",
+   "rapport"
+  ],
+  "html": "<p><strong>Durée :</strong> environ 2 semaines. <strong>Thème du duel :</strong> apprendre de zéro ou réutiliser un modèle déjà entraîné (transfert d'apprentissage), et ce que coûte chaque choix.</p>\n<h2>Contexte</h2>\n<p>Oxford Pets contient environ 7 300 photos de 37 races (12 de chats, 25 de chiens). Charge-les avec <code>from parcours.datasets.animaux import load_pets, augment</code>. Premier chargement : environ 800 Mo à télécharger, une seule fois. Source : Oxford VGG, licence CC-BY-SA-4.0. Une photo est un tableau <code>(taille, taille, 3)</code> ; deux photos de la même race peuvent être très différentes.</p>\n<h2>À faire</h2>\n<ol>\n<li>Affiche une grille de photos. Qu'est-ce qui rend la tâche difficile (pose, fond, races qui se ressemblent) ?</li>\n<li><strong>Modèle de base :</strong> précision du hasard ; puis une régression logistique sur les pixels (images réduites à 32 × 32), éventuellement après une PCA.</li>\n<li><strong>Un petit réseau convolutif entraîné de zéro</strong> (trois blocs convolution + ReLU + pooling, puis une couche linéaire) sur des images 64 × 64. Mets de côté 20 % de l'apprentissage pour valider.</li>\n<li><strong>Augmentation de données :</strong> entraîne le même réseau avec et sans <code>augment</code> (retournements, décalages), <em>uniquement sur l'apprentissage</em>. Compare les courbes d'apprentissage et de validation : lequel surapprend ?</li>\n<li><strong>Transfert d'apprentissage :</strong> prends un ResNet-18 déjà entraîné sur ImageNet (bibliothèque <code>timm</code>, modèle <code>resnet18.a1_in1k</code>), utilise-le <strong>sans l'entraîner</strong> pour transformer chaque photo en 512 nombres, puis entraîne une régression logistique par-dessus.</li>\n<li><strong>Duel :</strong> compare précision, temps d'entraînement et temps de prédiction des trois approches. Qu'est-ce qui explique l'écart ?</li>\n<li>Évalue le modèle choisi une seule fois sur le test officiel. Quelles races sont confondues ? Remplis <code>rapport_modele.md</code>.</li>\n</ol>\n<h2>Ce que tu dois savoir faire à la fin</h2>\n<p>Construire et entraîner un réseau convolutif, mesurer un surapprentissage, utiliser l'augmentation de données sans fuite, réutiliser un modèle pré-entraîné, et justifier un choix en tenant compte du temps de calcul.</p>\n<h2>Pièges</h2>\n<ul>\n<li>N'augmente jamais les données de validation ou de test.</li>\n<li>Le réseau pré-entraîné attend des images 224 × 224 normalisées avec la moyenne et l'écart-type d'ImageNet.</li>\n<li>Si le téléchargement du modèle échoue, définis <code>HF_HUB_DISABLE_XET=1</code> avant de lancer Python.</li>\n</ul>"
+ },
+ {
+  "id": 6,
+  "slug": "pokemon",
+  "title": "deviner le type d'un Pokémon d'après sa description",
+  "subtitle": "Durée : environ 2 semaines. Thème du duel : représenter du texte, et savoir quand un modèle simple gagne.",
+  "steps": [
+   "enonce",
+   "explorer",
+   "tests",
+   "duel",
+   "rapport"
+  ],
+  "html": "<p><strong>Durée :</strong> environ 2 semaines. <strong>Thème du duel :</strong> représenter du texte, et savoir quand un modèle simple gagne.</p>\n<h2>Contexte</h2>\n<p>Chaque Pokémon a plusieurs descriptions dans son Pokédex (une par version du jeu), en anglais : « Il vit près des volcans et crache du feu… ». Peut-on retrouver son premier type (Feu, Eau, Plante… 18 types) à partir du texte seul ? Charge les données avec <code>from parcours.datasets.pokemon_texte import load_descriptions</code> : tu obtiens <code>(textes, types, groupes)</code>. Le nom du Pokémon est masqué (<code>[NOM]</code>) dans son propre texte. Les descriptions viennent de PokéAPI.</p>\n<h2>À faire</h2>\n<ol>\n<li><strong>Regarde les textes :</strong> longueur, mots les plus fréquents par type. Certains types sont-ils plus faciles que d'autres ?</li>\n<li><strong>Modèle de base :</strong> quelle précision en répondant toujours le type le plus fréquent ? Quelle précision « macro » (moyenne par type) ?</li>\n<li><strong>Découpe par chaînes d'évolution</strong> (<code>groupes</code>), pas par Pokémon : Pichu, Pikachu et Raichu ont des textes presque identiques. Que se passerait-il si tu les séparais entre apprentissage et test ?</li>\n<li><strong>Candidats :</strong></li>\n<li><strong>TF-IDF + régression logistique</strong> (mots et paires de mots) ;</li>\n<li><strong>TF-IDF + SVD</strong> (analyse sémantique latente) + régression logistique : le texte résumé en 100 nombres appris sur le corpus ;</li>\n<li><strong>Plongements d'un petit transformer pré-entraîné</strong> (<code>sentence-transformers</code>, modèle <code>all-MiniLM-L6-v2</code>) + régression logistique.\n   Compare-les avec <code>parcours.duel.duel</code> (validation croisée par groupes).</li>\n<li><strong>Interprète le meilleur :</strong> quels mots pèsent le plus pour chaque type (coefficients de la régression) ? Est-ce que ce sont de vrais indices (« flames », « water ») ou des accidents ?</li>\n<li><strong>Coût :</strong> temps d'entraînement, taille du modèle, besoin d'internet. Le transformer vaut-il son coût ?</li>\n<li>Évalue le modèle choisi une seule fois sur le test. Remplis <code>rapport_modele.md</code>.</li>\n</ol>\n<h2>Ce que tu dois savoir faire à la fin</h2>\n<p>Transformer du texte en nombres de plusieurs façons, éviter une fuite entre textes quasi identiques, lire les coefficients d'un modèle linéaire, et dire quand un modèle simple suffit.</p>\n<h2>Pièges</h2>\n<ul>\n<li>Un transformer plus gros n'est pas forcément meilleur sur un corpus de 1 000 textes.</li>\n<li>Si tu ne masques pas le nom du Pokémon, certains textes se devinent par leur seul nom.</li>\n</ul>"
+ },
+ {
+  "id": 7,
+  "slug": "velos",
+  "title": "prévoir l'affluence des vélos en libre-service",
+  "subtitle": "Durée : environ 2 semaines. Thème du duel : valider une prévision dans le temps, sans regarder le futur.",
+  "steps": [
+   "enonce",
+   "explorer",
+   "tests",
+   "duel",
+   "rapport"
+  ],
+  "html": "<p><strong>Durée :</strong> environ 2 semaines. <strong>Thème du duel :</strong> valider une prévision <em>dans le temps</em>, sans regarder le futur.</p>\n<h2>Contexte</h2>\n<p>Capital Bikeshare (Washington) a enregistré, heure par heure pendant deux ans (2011-2012), le nombre de vélos loués, avec la météo et le calendrier. On veut prévoir <strong>l'affluence d'une heure donnée la veille</strong>, pour réajuster le nombre de vélos par station.</p>\n<p>Charge les données avec <code>from parcours.datasets.velos import load_bikes, add_lags, time_split</code>. Ce sont des vélos de Washington, pas de Paris : discute si ça change quelque chose pour la ville de ton choix.</p>\n<h2>À faire</h2>\n<ol>\n<li><strong>Regarde la série :</strong> tendance, cycle de la journée, de la semaine, de l'année. Où sont les 165 heures manquantes ? Qu'en fais-tu ?</li>\n<li><strong>Modèle de base :</strong> « même heure hier » et « même heure la semaine dernière ». Quels scores ? Lequel est meilleur, et pourquoi ?</li>\n<li><strong>Découpe dans le temps :</strong> <code>time_split</code> met la fin de 2012 de côté pour le test. Pourquoi ne faut-il surtout pas mélanger les heures au hasard ?</li>\n<li><strong>Variables de retard :</strong> <code>add_lags</code> ajoute l'affluence 24 h, 48 h et 168 h avant. Pourquoi refuse-t-elle un retard de 1 heure ?</li>\n<li><strong>Candidats :</strong> gradient boosting avec ces variables ; puis un petit réseau récurrent (GRU) en PyTorch qui lit les 7 jours précédents. Compare avec une validation à fenêtre croissante (<code>TimeSeriesSplit</code>).</li>\n<li><strong>Où le modèle se trompe-t-il ?</strong> Trace les erreurs par heure du jour et par jour de la semaine. Que se passe-t-il les jours fériés ?</li>\n<li>Évalue le modèle choisi une seule fois sur le test. Remplis <code>rapport_modele.md</code>.</li>\n</ol>\n<h2>Ce que tu dois savoir faire à la fin</h2>\n<p>Construire des variables de retard sans fuite, valider dans l'ordre du temps, comparer à des prévisions naïves (souvent difficiles à battre) et lire les erreurs d'un modèle par tranche.</p>\n<h2>Pièges</h2>\n<ul>\n<li>Une validation croisée classique (aléatoire) donne un score trop beau : une heure est entourée d'heures presque identiques dans l'apprentissage.</li>\n<li>Le modèle le plus compliqué n'est pas forcément meilleur que « même heure la semaine dernière ».</li>\n</ul>"
+ },
+ {
+  "id": 8,
+  "slug": "trail",
+  "title": "projet final dans le monde du trail",
+  "subtitle": "Durée : 3 à 4 semaines. Il n'y a pas de corrigé : le sujet, c'est toi qui le choisis. Tout ce que tu as appris sert ici, et le rapport de décision (rapport_modele.md) est le livrable.",
+  "steps": [
+   "enonce",
+   "explorer",
+   "tests",
+   "duel",
+   "rapport"
+  ],
+  "html": "<p><strong>Durée :</strong> 3 à 4 semaines. <strong>Il n'y a pas de corrigé : le sujet, c'est toi qui le choisis.</strong> Tout ce que tu as appris sert ici, et le rapport de décision (<code>rapport_modele.md</code>) est le livrable.</p>\n<h2>Contraintes</h2>\n<p>Ton projet doit :\n1. porter sur le trail (course, coureurs, parcours, entraînement, matériel, météo…) ;\n2. utiliser des données <strong>que tu peux montrer</strong> (publiques, ou les tiennes si tu les anonymises) ;\n3. comparer <strong>au moins trois modèles</strong>, dont un modèle de base très simple ;\n4. s'appuyer sur un découpage des données qui évite les fuites, et qui correspond à l'usage réel (prévoir une course future ? un nouveau coureur ?) ;\n5. se terminer par un rapport d'une page qui dit quel modèle tu choisis, ce qu'il coûte et jusqu'où il est fiable.</p>\n<h2>Idées de départ (tu peux en inventer d'autres)</h2>\n<ul>\n<li><strong>Les résultats de l'UTMB 2003-2024</strong> (déjà prêts : <code>from parcours.datasets.trail import load_utmb, add_history</code>). Un coureur va-t-il abandonner ? En combien de temps va-t-il finir, d'après ses éditions précédentes ? Voir <code>exemple.ipynb</code> pour le niveau attendu.</li>\n<li><strong>Tes propres sorties</strong> (export de ta montre ou de Strava : fichiers GPX ou FIT). Prévoir ton allure ou ta fréquence cardiaque sur un parcours d'après son profil de dénivelé. Une idée aussi : prévoir à partir des 10 premiers km si tu vas finir ta sortie longue en bonne forme.</li>\n<li><strong>Une course que tu connais :</strong> ouvre les résultats publics d'une course près de chez toi et pose-lui une question.</li>\n<li><strong>Météo et course :</strong> les conditions du jour expliquent-elles les abandons d'une édition ? (Attention : peu d'éditions, donc peu d'exemples : dis-le.)</li>\n</ul>\n<h2>Grille de relecture (tu t'en sers avant de rendre)</h2>\n<table>\n<thead>\n<tr>\n<th>Critère</th>\n<th>Question</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Question</td>\n<td>Est-elle précise, et sert-elle à quelqu'un ?</td>\n</tr>\n<tr>\n<td>Données</td>\n<td>Sais-tu d'où elles viennent, ce qu'elles ne contiennent pas, et comment elles ont pu être biaisées ?</td>\n</tr>\n<tr>\n<td>Modèle de base</td>\n<td>Existe-t-il, et est-il battu de manière nette (écart supérieur à l'écart-type) ?</td>\n</tr>\n<tr>\n<td>Fuite</td>\n<td>As-tu vérifié qu'aucune variable n'est connue seulement après l'événement à prédire ?</td>\n</tr>\n<tr>\n<td>Honnêteté</td>\n<td>Le rapport dit-il ce que le modèle <strong>ne sait pas</strong> faire ?</td>\n</tr>\n</tbody>\n</table>\n<h2>Piège principal</h2>\n<p>Un jeu de données de trail est souvent petit ou pauvre en informations. Ce n'est pas un échec : un bon rapport explique pourquoi les prévisions restent modestes, et ce qu'il faudrait de plus pour mieux faire.</p>"
+ }
+]
