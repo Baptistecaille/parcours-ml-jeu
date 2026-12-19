@@ -39,12 +39,29 @@ try {
   await page.waitForTimeout(700);
   if (shots) await page.screenshot({ path: `${shots}/niveau.png` });
 
-  await page.click("text=Retour à la carte");
+  await page.click("#retour");
   await page.waitForSelector("#carte:not([hidden])");
   await page.waitForSelector("#bravo", { state: "hidden" });
   assert.equal(await page.isDisabled("[data-level='1']"), false, "niveau 1 débloqué");
   assert.equal(await page.evaluate(() => document.activeElement?.dataset.level), "0", "le focus revient sur la borne quittée");
   assert.match(await page.textContent("#xp"), /600/);
+
+  // Les étapes s'expliquent et renvoient au guide.
+  await page.click("[data-level='1']");
+  await page.waitForSelector("#niveau:not([hidden])");
+  assert.match(await page.textContent("#etapes"), /pytest tests\/test_p01\.py/);
+  await page.click("#etapes li:nth-child(4) .etape-lien");
+  await page.waitForSelector("#guide:not([hidden])");
+  assert.equal(await page.isVisible("#guide-contenu #duel"), true, "le guide s'ouvre sur le duel");
+  assert.match(await page.textContent("#guide-contenu"), /classes abstraites/i);
+  if (shots) await page.screenshot({ path: `${shots}/guide.png` });
+  await page.goto(`${URL}#guide-classes-abstraites`);
+  await page.waitForSelector("#guide:not([hidden])");
+  if (shots) await page.screenshot({ path: `${shots}/guide-python.png` });
+  const guideWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+  assert.ok(guideWidth <= 360, `guide sans défilement horizontal (${guideWidth}px)`);
+  await page.click("#guide [data-retour]");
+  await page.waitForSelector("#carte:not([hidden])");
 
   await page.reload();
   await page.waitForSelector("[data-level='8']");
@@ -65,6 +82,7 @@ try {
     await desktop.waitForSelector("[data-level='8']");
     await desktop.screenshot({ path: `${shots}/carte-ordi.png` });
     await desktop.click("[data-level='0']");
+    await desktop.waitForSelector("#niveau:not([hidden])");
     await desktop.screenshot({ path: `${shots}/niveau-ordi.png` });
   }
   console.log("smoke ok");

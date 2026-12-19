@@ -1,6 +1,6 @@
 import {
   STEP_LABELS, XP_PER_LEVEL, toggleStep, isComplete, isUnlocked,
-  currentLevel, xp, load, save, STORAGE_KEY, emptyProgress, trailEnd,
+  currentLevel, xp, load, save, STORAGE_KEY, emptyProgress, trailEnd, stepHelp,
 } from "./progress.js";
 
 const $ = (id) => document.getElementById(id);
@@ -9,6 +9,7 @@ const storage = (() => {
 })() ?? { getItem: () => null, setItem: () => {}, removeItem: () => {} };
 
 let levels = [];
+let guide = null;
 let progress = load(storage);
 
 function state(level) {
@@ -84,15 +85,27 @@ function drawTrail() {
 function renderLevel(level) {
   $("niveau-numero").textContent = level.id === levels.length - 1 ? "Niveau 8, le sommet" : `Niveau ${level.id}`;
   $("titre-niveau").textContent = level.title;
-  $("enonce").innerHTML = level.html;
+  $("niveau-enonce").innerHTML = level.html;
   const list = $("etapes");
   list.replaceChildren();
   const done = progress.done[level.id] ?? [];
   for (const step of level.steps) {
     const li = document.createElement("li");
     const id = `etape-${step}`;
-    li.innerHTML = `<input type="checkbox" id="${id}"><label for="${id}"></label><span class="etape-xp">+100 XP</span>`;
+    const help = stepHelp(step, level.id);
+    li.innerHTML = `<input type="checkbox" id="${id}" aria-describedby="${id}-aide">
+      <div class="etape-corps">
+        <label for="${id}"></label>
+        <p class="etape-aide" id="${id}-aide"></p>
+        <a class="etape-lien" href="#guide-${help.guide}">En savoir plus</a>
+      </div>
+      <span class="etape-xp">+100 XP</span>`;
     li.querySelector("label").textContent = STEP_LABELS[step];
+    help.text.split("`").forEach((part, i) => {
+      const node = i % 2 ? document.createElement("code") : document.createTextNode(part);
+      if (i % 2) node.textContent = part;
+      li.querySelector(".etape-aide").append(node);
+    });
     const box = li.querySelector("input");
     box.checked = done.includes(step);
     box.addEventListener("change", () => onToggle(level, step));
@@ -126,21 +139,41 @@ function celebrate(level) {
 
 let lastOpened = null;
 
+function showOnly(id) {
+  for (const section of ["carte", "niveau", "guide"]) $(section).hidden = section !== id;
+}
+
+function showGuide(anchor) {
+  $("titre-guide").textContent = guide.title;
+  if (!$("guide-contenu").childElementCount) $("guide-contenu").innerHTML = guide.html;
+  showOnly("guide");
+  const target = anchor && $("guide-contenu").querySelector(`[id="${anchor}"]`);
+  if (target) {
+    target.scrollIntoView({ block: "start" });
+  } else {
+    window.scrollTo(0, 0);
+    $("titre-guide").focus({ preventScroll: true });
+  }
+}
+
 function route() {
+  const guideMatch = location.hash.match(/^#guide(?:-([a-z-]+))?$/);
+  if (guideMatch && guide) {
+    showGuide(guideMatch[1]);
+    return;
+  }
   const match = location.hash.match(/^#niveau-(\d+)$/);
   const level = match && levels.find((l) => l.id === Number(match[1]));
   if (level && isUnlocked(progress, levels, level.id)) {
     renderLevel(level);
     lastOpened = level.id;
-    $("carte").hidden = true;
-    $("niveau").hidden = false;
+    showOnly("niveau");
     window.scrollTo(0, 0);
     $("titre-niveau").focus({ preventScroll: true });
     return;
   }
   if (location.hash && location.hash !== "#") history.replaceState(null, "", location.pathname);
-  $("niveau").hidden = true;
-  $("carte").hidden = false;
+  showOnly("carte");
   renderMap();
   const quittee = lastOpened !== null && document.querySelector(`[data-level='${lastOpened}']`);
   if (quittee) {
@@ -157,12 +190,16 @@ async function start() {
     const response = await fetch("levels.json");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     levels = await response.json();
+    const guideResponse = await fetch("guide.json");
+    if (guideResponse.ok) guide = await guideResponse.json();
   } catch {
     $("bornes").innerHTML = '<li class="intro">Impossible de charger les niveaux. Recharge la page ; si ça continue, préviens Baptiste.</li>';
     return;
   }
   $("titre-niveau").tabIndex = -1;
-  $("retour").addEventListener("click", () => { location.hash = ""; });
+  for (const button of document.querySelectorAll("[data-retour]")) {
+    button.addEventListener("click", () => { location.hash = ""; });
+  }
   $("recommencer").addEventListener("click", () => {
     if (!confirm("Effacer toute ta progression et repartir du niveau 0 ?")) return;
     try { storage.removeItem(STORAGE_KEY); } catch { /* rien à effacer */ }

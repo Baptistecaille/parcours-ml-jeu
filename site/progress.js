@@ -93,3 +93,16 @@ export function trailEnd(progress, levels) {
   }
   return end;
 }
+
+// Ce qu'il faut faire à chaque étape (le code est entre accents graves), en une ou deux phrases, et la section du guide qui l'explique.
+export function stepHelp(stepId, levelId) {
+  const nn = String(levelId).padStart(2, "0");
+  const texts = {
+    enonce: "Lis l'énoncé en entier, en bas de cette page : le contexte, ce qu'il faut faire et ce que tu sauras faire à la fin.",
+    explorer: "Dans un notebook, charge les données et regarde-les : taille, colonnes, valeurs manquantes ou bizarres, distribution de la cible, quelques graphiques.",
+    tests: `Dans un terminal, à la racine du dépôt, lance \`pytest tests/test_p${nn}.py -v\`. L'étape est faite quand tous les tests sont verts (PASSED).`,
+    duel: "Fais s'affronter un modèle de base et 2 ou 3 candidats sur les mêmes données avec la fonction `duel`, puis note le gagnant une seule fois sur le jeu de test.",
+    rapport: "Écris une page en suivant `rapport_modele.md` : la question, la métrique, les résultats du duel, ton choix et ses limites.",
+  };
+  return { text: texts[stepId], guide: stepId };
+}

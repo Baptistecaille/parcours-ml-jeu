@@ -109,3 +109,10 @@ test("trail is red only through the unbroken run of completed levels", async () 
   assert.equal(trailEnd(p, levels), 0);
   assert.equal(trailEnd(levels.reduce(completeLevel, emptyProgress()), levels), 8);
 });
+
+test("every step has a help text and level-specific test command", async () => {
+  const { stepHelp } = await import("../site/progress.js");
+  for (const step of ALL) assert.ok(stepHelp(step, 3).text.length > 40, step);
+  assert.match(stepHelp("tests", 3).text, /pytest tests\/test_p03\.py/);
+  assert.equal(stepHelp("duel", 1).guide, "duel");
+});

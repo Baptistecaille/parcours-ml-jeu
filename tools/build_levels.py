@@ -4,6 +4,7 @@ Seul le fichier enonce.md de chaque projet est lu : les corrigés ne doivent
 jamais arriver dans ce dépôt public.
 
 Usage : python tools/build_levels.py <dossier projets> site/levels.json
+(écrit aussi site/guide.json à partir de content/guide.md)
 """
 
 import html
@@ -59,12 +60,29 @@ def build_levels(projets_dir: Path) -> list[dict]:
     return [_level(directory, level_id, slug) for level_id, slug, directory in found]
 
 
+def build_guide(guide_md: Path) -> dict:
+    """Le guide du site : même format que les énoncés, ancres posées avec {#id}."""
+    text = Path(guide_md).read_text(encoding="utf-8")
+    lines = text.splitlines()
+    if not lines or not lines[0].startswith("# "):
+        raise ValueError(f"{guide_md} doit commencer par un titre '# '")
+    body = "\n".join(lines[1:]).strip()
+    return {
+        "title": lines[0][2:].strip(),
+        "html": markdown.markdown(body, extensions=["tables", "fenced_code", "attr_list"]),
+    }
+
+
 def main(argv: list[str]) -> None:
     if len(argv) != 3:
         sys.exit(__doc__)
     levels = build_levels(Path(argv[1]))
     Path(argv[2]).write_text(json.dumps(levels, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(levels)} niveaux écrits dans {argv[2]}")
+    guide_out = Path(argv[2]).with_name("guide.json")
+    guide = build_guide(Path(__file__).resolve().parents[1] / "content" / "guide.md")
+    guide_out.write_text(json.dumps(guide, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"guide écrit dans {guide_out}")
 
 
 if __name__ == "__main__":

@@ -15,7 +15,9 @@ pip install -r requirements-build.txt
 python tools/build_levels.py ../parcours-ml/projets site/levels.json
 ```
 
-Puis commiter `site/levels.json` : le site se republie tout seul.
+La commande écrit aussi `site/guide.json` à partir de `content/guide.md` (le guide : les étapes, le duel, les rappels Python). Pour modifier le guide, édite `content/guide.md` et relance-la.
+
+Puis commiter `site/levels.json` et `site/guide.json` : le site se republie tout seul.
 
 ## Tests
 

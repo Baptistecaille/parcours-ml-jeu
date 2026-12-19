@@ -55,3 +55,13 @@ def test_build_fails_if_level_count_changes(tmp_path):
     shutil.rmtree(tmp_path / "projets" / "08_final_trail")
     with pytest.raises(ValueError):
         build_levels(tmp_path / "projets")
+
+
+def test_guide_is_built_from_markdown():
+    from build_levels import build_guide
+    guide = build_guide(Path(__file__).resolve().parents[1] / "content" / "guide.md")
+    assert guide["title"] == "Guide du parcours"
+    for anchor in ['id="duel"', 'id="fonctions"', 'id="classes"', 'id="classes-abstraites"']:
+        assert anchor in guide["html"]
+    assert "<h1" not in guide["html"]
+    assert "class ModeleDeBase" in guide["html"] or "ModeleDeBase" in guide["html"]
